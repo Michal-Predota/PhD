@@ -14,10 +14,10 @@ using namespace std;
 int systematics()
 {
     
+    //############################## pi- experimental data files for systematic studies ###########################//
 	TFile *defaultFile = new TFile("./jobs/wires/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
-
-    TFile *sigma1 = new TFile("./systematyki/pim/real/analysisPim_1sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius5.5mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
-    TFile *sigma3 = new TFile("./systematyki/pim/real/analysisPim_3sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius5.5mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
+    TFile *sigma1 = new TFile("./systematyki/pim/real/analysisPim_1sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius5mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
+    TFile *sigma3 = new TFile("./systematyki/pim/real/analysisPim_3sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius5mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_AllOwnFiles.root");
     TFile *lowVertexZDown = new TFile("./systematyki/pim/real/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-140VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
     TFile *lowVertexZUp = new TFile("./systematyki/pim/real/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-120VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
     TFile *highVertexZDown = new TFile("./systematyki/pim/real/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-120_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
@@ -26,9 +26,22 @@ int systematics()
     TFile *radiusUp = new TFile("./systematyki/pim/real/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius5.5mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
     TFile *wireDistanceDown = new TFile("./systematyki/pim/real/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT3NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
     TFile *wireDistanceUp = new TFile("./systematyki/pim/real/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT5NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root");
+    //############################## pi+ experimental data files for systematic studies ###########################//
 
-    vector<TFile*> files = {/*sigma1, sigma3,*/ lowVertexZDown, lowVertexZUp, highVertexZDown, highVertexZUp, radiusDown, radiusUp, wireDistanceDown, wireDistanceUp};
-    vector<const char*> cfNames = {/*"sigma1", "sigma3",*/ "lowVertexZDown", "lowVertexZUp", "highVertexZDown", "highVertexZUp", "radiusDown", "radiusUp", "wireDistanceDown", "wireDistanceUp"};
+    // TFile *sigma1 = new TFile("./systematyki/pip/real/analysisPip_1sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_ownFiles.root");
+    // TFile *sigma3 = new TFile("./systematyki/pip/real/analysisPip_3sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_ownFiles.root");
+    // TFile *lowVertexZDown = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-140VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root");
+    // TFile *lowVertexZUp = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-120VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root");
+    // TFile *highVertexZDown = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-120_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root");
+    // TFile *highVertexZUp = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-100_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root");
+    // TFile *radiusDown = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis4.5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root");
+    // TFile *radiusUp = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5.5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root");
+    // TFile *wireDistanceDown = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT3NoSharedMetaAllLayers_AllOwnFiles.root");
+    // TFile *wireDistanceUp = new TFile("./systematyki/pip/real/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT5NoSharedMetaAllLayers_AllOwnFiles.root");
+
+
+    vector<TFile*> files = {sigma1, sigma3, lowVertexZDown, lowVertexZUp, highVertexZDown, highVertexZUp, radiusDown, radiusUp, wireDistanceDown, wireDistanceUp};
+    vector<const char*> cfNames = {"sigma1", "sigma3", "lowVertexZDown", "lowVertexZUp", "highVertexZDown", "highVertexZUp", "radiusDown", "radiusUp", "wireDistanceDown", "wireDistanceUp"};
     vector<TH1D*> variedSig;
     vector<TH1D*> variedBckg;
     vector<TH1D*> variedCF;
@@ -269,7 +282,7 @@ for(int f = 0; f < differences.size(); f++)
     defaultCF->SetMarkerColor(kBlack);
     defaultCF->Draw("E1");
 
-    int colors[] = {kRed, kRed+2, kBlue, kBlue+2, kGreen+2, kGreen+3, kMagenta, kMagenta+2};
+    int colors[] = {kRed, kRed+2, kBlue, kBlue+2, kGreen+2, kGreen+3, kMagenta, kMagenta+2, kOrange+8, kOrange+4};
 
     TLegend *legend = new TLegend(0.60, 0.60, 0.89, 0.89);
     for(int f = 0; f < variedCF.size(); f++)

@@ -1,4 +1,17 @@
-
+#include "TMath.h"
+#include "TFile.h"
+#include "TH1D.h"
+#include "TLegend.h"
+#include "TStyle.h"
+#include "TF1.h"
+#include "TPaveText.h"
+#include "TCanvas.h"
+#include "TLine.h"
+#include <iostream>
+#include <vector>
+#include <string>
+#include <sstream>
+using namespace std;
 
 int compareFunctions()
 {
@@ -79,6 +92,9 @@ int compareFunctions()
 	TFile *smashPip = new TFile("./jobs/smash/pureSmash_pip_analysis4.5GeV_buffer20_chargedTracksMix_nTracksGT1.root","read");
 	TFile *smashP = new TFile("./jobs/smash/pureSmash_proton_analysis4.5GeV_buffer20_nTracksMix_nTracksGT2.root","read");
 
+	TFile *normalPim = new TFile("./jobs/wires/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root","read");
+	TFile *ownFilesPim = new TFile("./jobs/wires/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius5mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_AllOwnFiles.root","read");
+
 
 //	vector<TFile *> files = {metaHit,vertexZ,avMom,avEne};
 //	vector<TFile *> files = {metaHit,vertexZ,avMom,avEne};
@@ -103,7 +119,8 @@ int compareFunctions()
 //	vector<TFile *> files = {pipAnalysisMetaMixnTracksGT1, pipAnalysisMetaMixnTracksGT5};
 //	vector<TFile *> files = {pipAnalysisChargedTracksMixnTracksGT1, pipAnalysisChargedTracksMixnTracksGT5};
 //	vector<TFile *> files = {pipAnalysisMetaMixnTracksGT5, pipAnalysisChargedTracksMixnTracksGT5};
-	vector<TFile *> files = {smashPip, smashP};
+//	vector<TFile *> files = {smashPip, smashP};
+	vector<TFile *> files = {normalPim, ownFilesPim};
 	vector<TH1D *> signals = {};
 	vector<TH1D *> backgrounds = {};
 	vector<TH1D *> CF = {};
@@ -126,7 +143,7 @@ int compareFunctions()
 							  "nPip nPim", "total momentum","totalMomentum chargedTracks","totalKt totalRapidity","totalKt","totalRapidity","chargedTracks nTracksGT5",
 							   "nTracksMix nTracksGT5"};*/
 //	vector<char*> legNames = {"wireDistanceGT0", "wireDistanceGT1", "wireDistanceGT2", "wireDistanceGT3", "wireDistanceGT4", "wireDistanceGT5", "wireDistanceGT6"};
-	vector<char*> legNames = {"#pi^{+} CF", "p CF"};
+	vector<char*> legNames = {"normal files", "own files"};
 //	vector<char*> legNames = {"meta hits", "charged tracks"};
 							   
 //	vector<char*> legNames = {"wire distance GT0","wire distance GT1","wire distance GT2","wire distance GT3","wire distance GT4"};

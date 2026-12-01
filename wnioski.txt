@@ -698,18 +698,23 @@ Jedna dodatkowa rzecz, dla pi+ nie sprawdzam "akceptancji", może trzeba ją dod
 Dodałem, mimo wszystko nadal nie jest tak płaskie jak w przypadku pi-...
 chociaż w sumie na obszarze 0-400 MeV jest praktycznie płaskie, tylko że nie jest idealnie na 1 tylko tak 0.95, to źle?
 
+Zrobiłem makro które niby przepisuje tylko eventy z dwoma pi-, ale z jakiegoś powodu dużo eventów nadal ma zero pionów...
+Udało się je naprawić, mam pliki które mają przepisane eventy z dwoma pionami (2 selekcji 3 sigma i wszystkimi innymi
+singleParticle selection)
 
 
+Coś jest nie tak z systematykami dla pi+, z jakiegoś powodu wsystkie funnkcje do systematyk w zerze nie spadają do dołu
+bardzo duży rozstrzał względem funkcji bazowej
+Funkcja bazowa też idzie do góry... czemu tak jest? Wygląda jakby całkowicie nie było mergingu ani coulomba,
+	z gorszego wariantu wygląda jakby zamieniło się w lepszy po przepisaniu
 
+dla pi- porównanie funkcji korelacyjnych ze "zwykłych" plików i tych "przepisanych" daje praktycznie identyczny wynik,
+	te przepisane dają minimalnie słabszy sygnał korelacyjny i mają trochę większą liczbę wejść (2.46*1e7 vs 2.61*1e7)
+Ale w sumie to ja zmieniłem po drodze lekko selekcję, wywaliłem selekcję leptonów i pozmieniałem flagi, może z tego jest różnica?
+Muszę przeliczyć jeszcze raz dla "zwykłych" plików
 
-
-
-
-
-
-
-
-
+#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!
+Policzyć funkcję korelacyjną dwuwymiarową, q_long i q_t (transverse)?
 
 
 
