@@ -713,6 +713,27 @@ dla pi- porównanie funkcji korelacyjnych ze "zwykłych" plików i tych "przepis
 Ale w sumie to ja zmieniłem po drodze lekko selekcję, wywaliłem selekcję leptonów i pozmieniałem flagi, może z tego jest różnica?
 Muszę przeliczyć jeszcze raz dla "zwykłych" plików
 
+Przeliczyłem porównanie funkcji korelacyjnej dla pi+ po tym jak zmieniłem sorter w "normalnych" plikach na ten sam co w przepisanych
+Zamiast:
+	sorter.cleanUp();
+	sorter.resetFlags(kTRUE, kTRUE, kTRUE, kTRUE); // reset all flags for flags (0-28) ,reject,used,lepton
+	sorter.fill(selectLeptonsBetaLoose);           // fill only good leptons
+	sorter.selectBest(Particle::kIsBestRKSorter, Particle::kIsLeptonSorter);
+	sorter.fill(HParticleTrackSorter::selectHadrons); // fill only good hadrons (already marked good leptons will be skipped)
+	sorter.selectBest(Particle::kIsBestRKSorter, Particle::kIsHadronSorter);   
+Jest:
+	sorter.cleanUp();
+	sorter.resetFlags(kTRUE,kTRUE,kTRUE,kTRUE); // reset all flags for flags (0-28) ,reject,used,lepton
+	sorter.fill(HParticleTrackSorter::selectHadrons); // fill only good hadrons
+	sorter.selectBest(Particle::kIsBestRKSorter, Particle::kIsHadronSorter);  
+
+I w tym drugim ustawieniu dostaje praktycznie identyczne wyniki, pozostawiam je jako "domyślne"
+Problem z systematykami dla pi+, funkcje policzone z wariacjami dla pi+ idą "do góry" i nie mają spadku dla niskich q,
+przeliczyć jeszcze raz?
+Tak samo może przeliczyć jeszcze raz 1 i 3 sigma dla pi- (tam też chyba były nieścisłości z sorterem)
+
+Lekko zjebałem z pi-, liczyłem z mixowaniem też po radius, usunałęm i musze przeliczyć wszystko jeszcze raz...
+
 #!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!
 Policzyć funkcję korelacyjną dwuwymiarową, q_long i q_t (transverse)?
 

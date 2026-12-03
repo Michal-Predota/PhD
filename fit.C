@@ -571,7 +571,9 @@ int fit()
 
 
 //	TFile* f = new TFile("./jobs/wires/analysisPip_2sigma_Buffer10_nTracksGT1_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_25ownFiles.root","read");
-	TFile* f = new TFile("./jobs/wires/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root","read");
+//	TFile* f = new TFile("./jobs/wires/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_AllOwnFiles.root","read");
+//	TFile* f = new TFile("./jobs/wires/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_ownFiles.root","read");
+	TFile* f = new TFile("./jobs/wires/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_normalFiles_fullstat.root","read");
 
 /*************Unlike sign experimental data**************/
 

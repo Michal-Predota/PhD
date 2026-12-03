@@ -95,6 +95,9 @@ int compareFunctions()
 	TFile *normalPim = new TFile("./jobs/wires/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius05mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_gen4FixedMagnetList_fullstat.root","read");
 	TFile *ownFilesPim = new TFile("./jobs/wires/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmRadius5mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_AllOwnFiles.root","read");
 
+	TFile* ownFilesPip = new TFile("./jobs/wires/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_ownFiles.root","read");
+	TFile* normalPip = new TFile("./jobs/wires/analysisPip_2sigma_Buffer10_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_VertexZ1mmChargedTracksMix_WireDistanceGT4NoSharedMetaAllLayers_normalFiles_fullstat.root","read");
+
 
 //	vector<TFile *> files = {metaHit,vertexZ,avMom,avEne};
 //	vector<TFile *> files = {metaHit,vertexZ,avMom,avEne};
@@ -120,7 +123,8 @@ int compareFunctions()
 //	vector<TFile *> files = {pipAnalysisChargedTracksMixnTracksGT1, pipAnalysisChargedTracksMixnTracksGT5};
 //	vector<TFile *> files = {pipAnalysisMetaMixnTracksGT5, pipAnalysisChargedTracksMixnTracksGT5};
 //	vector<TFile *> files = {smashPip, smashP};
-	vector<TFile *> files = {normalPim, ownFilesPim};
+//	vector<TFile *> files = {normalPim, ownFilesPim};
+	vector<TFile *> files = {normalPip, ownFilesPip};
 	vector<TH1D *> signals = {};
 	vector<TH1D *> backgrounds = {};
 	vector<TH1D *> CF = {};
