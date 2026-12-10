@@ -54,7 +54,8 @@ int toyModel()
             continue;
 
         double weight = event.Generate();
-        for (int j = 0; j < twoPimStates[channel].size(); j++) {
+        for (int j=0; j<twoPimStates[channel].size(); j++) 
+        {
 
             TLorentzVector* p = event.GetDecay(j);
 
@@ -63,8 +64,7 @@ int toyModel()
             double pz = p->Pz();
             double E  = p->E();
 
-            // Example output for first event
-            if (i == 0) {
+            if(i == 0) {
                 std::cout<<"px: "<<px<<" py: "<<py<< " pz: "<<pz<<" E: "<<E<<std::endl;
             }
         }   
