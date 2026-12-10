@@ -734,53 +734,14 @@ Tak samo może przeliczyć jeszcze raz 1 i 3 sigma dla pi- (tam też chyba były
 
 Lekko zjebałem z pi-, liczyłem z mixowaniem też po radius, usunałęm i musze przeliczyć wszystko jeszcze raz...
 
+Ogólnie zdaje się że mam policzone systematyki, błędy systematyczne są niewielkie i to dobrze bo znaczy że mam dobrą selekcję
+Popracować nad błędami systematycznymi dla double ratio, z jakiegoś powodu dla pi- wygląda to ok, ale dla pi+ jest strasznie
+dziwny kształt tego double ratio
+
+Zrobiłem funkcję korelacyjną z nTracksLT6 (dla pi-) jest ekstremalnie słaby sygnał korelacyjny
+
 #!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!#!
 Policzyć funkcję korelacyjną dwuwymiarową, q_long i q_t (transverse)?
 
-
-
-proton-lambda:
-
-armanteros - podolanski plot - need to boost the momenta because of low values the plot gets smeared, plot used for the lambda quality monitoring
-	contribution of lambdas coming from decays is really small (we can ignore it) would be visible as residual correlation otherwise
-
-In HADES we don't use potentials (monachium group uses them), only Lednicky-Lyuboshitz
-
-Spin averaged works reasonably well for source sizes larger than the range of interactions, works well for heavy ion collisions
-	some people might try to convince me that it also works in p+p collisions
-	
-Advantages comapring to ALICE - working with heavy ions (above assumption is correct for sure), much lower contribution from feeddown particles (because 
-	of smaller energies), order of up to 2-3%, corrections used by ALICE are not trivial, there are uncertainties and exact contribution of it into
-	the systematics are not eagerly shown by them
-
-Spin separated - fit 5 parametrs (f01, d01, f02, d02, R) instead of 3(f0, d0, R)
-
-Plots would just be hades work in progress (without preliminary)
-
-Parameters in p-lambda are strongly correlated, but Narendra was recommended to put d0s to 0 (0.01 because of the minimizer), thats why there are no systematics
-	for it
-
-Slide 10, point is calculated as a simple weighted average, HADES result lies in the middle of nowhere, but if anyone asks me I will just say that this is 
-	the result that we got
-
-Narendra assumed the same interaction parameters for all centralities all the kT bins, checked within 3 centrality classes and 3 kT bins, the same within	
-	error bars, the same R fit results for integrated and differential, centrality integrated and kT integrated gives lower errors, fixed parameters, only R 
-	was released
-	
-lambda (as a parameter) - Narendra released it in the fit, captures the contribution from decays (Sigma zero, around 1/4 of lambdas come from these decays)
-	
-
-deuteron-lambda:
-
-Deuteron-lambda correlations can go very high
-
-First slide - theory predicitons
-
-In deuteron lambda when lambda (parameter) was released was very close to 1
-
-Slide 14 - parameters from fit, ONLY STATISTICAL UNCERTAINTIES (very important), much smaller uncertainties due to lack of systematics
-
-If anyone asks about why I show old results I should just say that the analysis is work in progress and this is current stable released
-
-Slide 15, f0 and d0 were fixed to the parameters from minimum bias (0-30%), R and lambda were released
-
+Sprawdziłem różne warianty funkcji 2D, q_long vs q_transverse, Delta E vs q_long i q_side vs q_out, po podzieleniu każda z nich
+jest "płaska"
