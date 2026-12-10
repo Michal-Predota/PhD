@@ -16,8 +16,8 @@ int analyze2D()
 
 	TFile* f = new TFile("./jobs/wires/analysisPim_2sigma_wires_Buffer10_NoIsGoodEvent_nTracksGT5_-130VertexZ-110_maxDistTo0XYis5_notMdcEdge_noDoubleHits_vertexZ1mmTracksMix_WireDistanceGT4NoSharedMetaAllLayers_beamTiltCorr_AllOwnFiles.root","read");
     
-	TH2D *sigExp = new TH2D("signal","signal;q_{Long} (MeV/c);q_{transverse}(MeV/c)",1000,-1000,1000,500,0,1000);
-	TH2D *bckgExp = new TH2D("background","background;q_{Long} (MeV/c);q_{transverse}(MeV/c)",1000,-1000,1000,500,0,1000);
+	TH2D *sigExp = new TH2D("signal","signal;q_{Long} (MeV/c);q_{transverse}(MeV/c)",1000,0,1000,500,0,1000);
+	TH2D *bckgExp = new TH2D("background","background;q_{Long} (MeV/c);q_{transverse}(MeV/c)",1000,0,1000,500,0,1000);
 	char SigName[20];
 	char BckgName[20];
 	sigExp->Sumw2(true);
@@ -64,8 +64,8 @@ int analyze2D()
 	}
 
 
-    // sigExp->Rebin2D(10, 10);
-    // bckgExp->Rebin2D(10, 10);
+    sigExp->Rebin2D(10, 10);
+    bckgExp->Rebin2D(10, 10);
     TCanvas *c1 = new TCanvas("c1","c1",800,800);
     c1->SetLeftMargin(0.15);
     c1->cd();
@@ -83,12 +83,13 @@ int analyze2D()
 	bckgExp->Scale(sigExp->GetEntries());
     sigExp->SetTitle("CF");
     sigExp->Divide(bckgExp);
+	sigExp->SetMaximum(2);
     sigExp->Draw("colz");
 
 
 
-    TH2D *sigExpEvsQL = new TH2D("signalEvsQL","signalEvsQL;q_{Long} (MeV/c);#Delta E(MeV)",1000,-1000,1000,500,-500,500);
-	TH2D *bckgExpEvsQL = new TH2D("backgroundEvsQL","backgroundEvsQL;q_{Long} (MeV/c);#Delta E(MeV)",1000,-1000,1000,500,-500,500);
+    TH2D *sigExpEvsQL = new TH2D("signalEvsQL","signalEvsQL;q_{Long} (MeV/c);#Delta E(MeV)",1000,0,1000,500,0,500);
+	TH2D *bckgExpEvsQL = new TH2D("backgroundEvsQL","backgroundEvsQL;q_{Long} (MeV/c);#Delta E(MeV)",1000,0,1000,500,0,500);
 	sigExpEvsQL->Sumw2(true);
 	bckgExpEvsQL->Sumw2(true);
     for(int i=1; i<10; i++)
@@ -130,6 +131,8 @@ int analyze2D()
 		}
 	}
 
+	sigExpEvsQL->Rebin2D(10, 10);
+	bckgExpEvsQL->Rebin2D(10, 10);
 
     TCanvas *c4 = new TCanvas("c4","c4",800,800);
     c4->SetLeftMargin(0.15);
@@ -148,13 +151,13 @@ int analyze2D()
 	bckgExpEvsQL->Scale(sigExpEvsQL->GetEntries());
     sigExpEvsQL->SetTitle("CF");
     sigExpEvsQL->Divide(bckgExpEvsQL);
+	sigExpEvsQL->SetMaximum(2);
     sigExpEvsQL->Draw("colz");
 
 
 
-	
-    TH2D *sigExpOS = new TH2D("signalOS","signalOS;q_{out} (MeV/c);q_{side} (MeV/c)",1000,-1000,1000,1000,-1000,1000);
-	TH2D *bckgExpOS = new TH2D("backgroundOS","backgroundOS;q_{out} (MeV/c);q_{side} (MeV/c)",1000,-1000,1000,1000,-1000,1000);
+    TH2D *sigExpOS = new TH2D("signalOS","signalOS;q_{out} (MeV/c);q_{side} (MeV/c)",1000,0,1000,1000,0,1000);
+	TH2D *bckgExpOS = new TH2D("backgroundOS","backgroundOS;q_{out} (MeV/c);q_{side} (MeV/c)",1000,0,1000,1000,0,1000);
 	sigExpOS->Sumw2(true);
 	bckgExpOS->Sumw2(true);
     for(int i=1; i<10; i++)
@@ -196,6 +199,8 @@ int analyze2D()
 		}
 	}
 
+	sigExpOS->Rebin2D(10, 10);
+	bckgExpOS->Rebin2D(10, 10);
 
     TCanvas *c7= new TCanvas("c7","c7",800,800);
     c7->SetLeftMargin(0.15);
@@ -214,6 +219,7 @@ int analyze2D()
     bckgExpOS->Scale(sigExpOS->GetEntries());
     sigExpOS->SetTitle("CF");
     sigExpOS->Divide(bckgExpOS);
+    sigExpOS->SetMaximum(2);
     sigExpOS->Draw("colz");
 
 
