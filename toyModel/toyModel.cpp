@@ -14,8 +14,22 @@
 #include <random>
 #include <vector>
 
+class myParticle
+{
+    public:
+    TLorentzVector vec;
+    int eNumber;
+};
+
 int toyModel()
 {
+    TH1D *pimSig = new TH1D("pimSig",";q_{inv}(MeV/c);CF",1500,0,1500);
+    TH1D *pimBckg = new TH1D("pimBckg",";q_{inv}(MeV/c);CF",1500,0,1500);
+
+    std::vector<TLorentzVector> sigBuffer;
+    std::vector<TLorentzVector> bckgBuffer;
+
+
     TLorentzVector initialState(0, 0, 0, 3460); // Initial state with energy of 3.46 GeV
 
     std::vector<double> twoPimState1 = {139.57, 139.57, 0, 0, 139.57, 139.57, 139.57, 938, 939}; //probability ~ 3.99%
