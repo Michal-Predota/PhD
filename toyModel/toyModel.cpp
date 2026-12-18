@@ -25,7 +25,7 @@ int toyModel()
 
 
     std::vector<myParticle> sigBuffer;
-    std::vector<myParticle> bckgBuffer;
+    std::vector<myEvent> eventBuffer;
 
 
     TLorentzVector initialState(0, 0, 0, 3460); // Initial state with energy of 3.46 GeV
@@ -64,40 +64,46 @@ int toyModel()
     std::discrete_distribution<int> pimDistribution(twoPimProbabilities.begin(), twoPimProbabilities.end());
     std::discrete_distribution<int> pipDistribution(twoPipProbabilities.begin(), twoPipProbabilities.end());
 
-    TGenPhaseSpace event;
+    TGenPhaseSpace genPhaseSpaceEvent;
     const int nEvents = 1e6;
-    for (int i=0; i<nEvents; i++) 
+    for (int i=0; i<nEvents; i++) //event loop
     {
         int channel = pimDistribution(gen);
 
-        if (!event.SetDecay(initialState,twoPimStates[channel].size(),twoPimStates[channel].data())) 
+        if (!genPhaseSpaceEvent.SetDecay(initialState,twoPimStates[channel].size(),twoPimStates[channel].data())) 
             continue;
 
-        double weight = event.Generate();
-        for (int j=0; j<twoPimStates[channel].size(); j++) 
+        double weight = genPhaseSpaceEvent.Generate();
+        myEvent event(i, weight);
+        event.setNumberOfParticles(twoPimStates[channel].size());
+        for (int j=0; j<twoPimStates[channel].size(); j++) //particle loop
         {
-            TLorentzVector* p = event.GetDecay(j);
+            TLorentzVector* p = genPhaseSpaceEvent.GetDecay(j);
 
             if(twoPimPids[channel][j]==-211)
             {
                 myParticle part(*p, i, -211, weight);
                 sigBuffer.push_back(part);
-                bckgBuffer.push_back(part);
+                event.addPion(part);
             }
-        }   
 
-        if(bckgBuffer.size()>100)
+        }//end of particle loop
+
+        eventBuffer.push_back(event);
+        //############### fill histograms #################//
+        if(eventBuffer.size()>20)
         {
-            fillBackground(pimBckg, bckgBuffer);
+            fillBackground(pimBckg, eventBuffer);
         }
-
-        if(sigBuffer.size()>1)
+        if(sigBuffer.size()>1)//always true because I only generate two pion events
         {
             myPair pair(sigBuffer.at(0), sigBuffer.at(1));
             pimSig->Fill(pair.getQinv(), pair.weight1);
         }
         sigBuffer.clear();
-    }
+    } //end of event loop
+
+
     pimSig->Rebin(15);
     pimBckg->Rebin(15);
 

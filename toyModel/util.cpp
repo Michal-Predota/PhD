@@ -1,57 +1,49 @@
-    #include "TLorentzVector.h"
-    #include <vector>
-    #include "TH1D.h"
+#include "myParticle.h"
+#include "myPair.h"
+#include "myEvent.h"
+#include "TH1D.h"
+#include <vector>
 
-    class myParticle
+
+
+void fillBackground(TH1D *h, std::vector<myEvent> &events)
+{
+    for(int i=0; i<events.size(); i++)
     {
-        public:
-        TLorentzVector vec;
-        int eNumber;
-        int pid;
-        double weight;
-
-        myParticle() = delete;
-        myParticle(TLorentzVector tlv, int e, int id, double w) : vec(tlv), eNumber(e), pid(id), weight(w) {}
-    };
-
-    class myPair
-    {
-        public:
-        myParticle p1, p2;
-        double weight1, weight2;
-
-        myPair() = delete;
-        myPair(myParticle _p1, myParticle _p2) :p1(_p1), p2(_p2) {weight1=_p1.weight, weight2=_p2.weight;}
-
-        double getQinv()
+        for(int j=i+1; j<events.size(); j++)
         {
-            TLorentzVector tlv1 = p1.vec;
-            TLorentzVector tlv2 = p2.vec;
-
-            double dpx = tlv1.Px()-tlv2.Px();
-            double dpy = tlv1.Py()-tlv2.Py();
-            double dpz = tlv1.Pz()-tlv2.Pz();
-            double dE = tlv1.E()-tlv2.E();
-
-            double q_inv = TMath::Sqrt(dpx*dpx+dpy*dpy+dpz*dpz-dE*dE);
-
-            return q_inv;
-        }
-    };
-
-
-    void fillBackground(TH1D *h, std::vector<myParticle> &vec)
-    {
-        for(int i=0; i<vec.size(); i++)
-        {
-            for(int j=i+1; j<vec.size(); j++)
+            double weight1 = events.at(i).getWeight();
+            double weight2 = events.at(j).getWeight();
+            if(events.at(i).getEventNumber()==events.at(j).getEventNumber())    
+                continue;
+            if(events.at(i).getNumberOfParticles()!=events.at(j).getNumberOfParticles())//only mix same multiplicity states
+                continue;
+            for(const auto & pion1 : events.at(i).getPions())
             {
-                if(vec.at(i).eNumber!=vec.at(j).eNumber)
+                for(const auto & pion2 : events.at(j).getPions())
                 {
-                    myPair pair(vec.at(i), vec.at(j));
-                    h->Fill(pair.getQinv(), pair.weight1*pair.weight2);//weight for mixed pair is the product of both weights
+                    myPair pair(pion1, pion2);
+                    h->Fill(pair.getQinv(), weight1*weight2);//weight for mixed pair is the product of both weights
                 }
             }
         }
-        vec.clear();
     }
+    events.clear();
+}
+
+
+void fillBackground(TH1D *h, std::vector<myParticle> &vec)
+{
+    for(int i=0; i<vec.size(); i++)
+    {
+        for(int j=i+1; j<vec.size(); j++)
+        {
+            if(vec.at(i).getEventNumber()!=vec.at(j).getEventNumber())
+            {
+                myPair pair(vec.at(i), vec.at(j));
+                h->Fill(pair.getQinv(), pair.weight1*pair.weight2);//weight for mixed pair is the product of both weights
+            }
+        }
+    }
+    vec.clear();
+}
